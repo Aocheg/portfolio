@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareLink Case Study | Adanu Oche Gabriel</title>
+  <meta name="description" content="Technical case study for CareLink — a Python and FastAPI healthcare workflow and clinical continuity platform built by Adanu Oche Gabriel.">
+  <meta property="og:title" content="CareLink Case Study | Adanu Oche Gabriel">
+  <meta property="og:description" content="Healthcare Workflow & Clinical Continuity Platform built with Python, FastAPI, SQLAlchemy, PostgreSQL, SQLite, and Docker.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], mono: ['Fira Code', 'monospace'] } } }
+    }
+  </script>
+  <style>
+    .surface-card { background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .dark .surface-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-teal-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-teal-700"></i>
+        </button>
+        <a href="https://github.com/Aocheg/carelink" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>Source Code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Case Study 01</span>
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-amber-500/15 text-amber-700 dark:text-amber-300">Status: Active Prototype</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mb-3">CareLink</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300">Healthcare Workflow &amp; Clinical Continuity Platform</p>
+    </div>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">1. Project Overview</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        CareLink is a Python and FastAPI backend platform (with a static clinical web dashboard) built to support inpatient hospital workflows, structured clinical documentation, and patient safety. It organizes admissions, bed occupancy, vital signs, medication administration, diagnostic investigations, shift handover summaries, and audit records into one role-governed system.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">2. Problem Statement</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        In inpatient clinical practice, fragmented records across paper charts, lab slips, and verbal shift handovers make it easy to miss early warning signs of patient deterioration or overdue diagnostic follow-ups. Without clear role enforcement and unified timelines, care teams lose continuity across shifts.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">3. Project Goals</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Provide a unified inpatient record spanning admission, observations, medications, investigations, and discharge.</li>
+        <li>Enforce role-based permissions server-side across clinical staff categories.</li>
+        <li>Calculate deterministic early warning scores (NEWS2) from recorded vital signs.</li>
+        <li>Aggregate shift handover summaries and chronological timelines in single API calls.</li>
+        <li>Maintain an immutable, hash-chained audit trail for clinical accountability.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">4. Features Implemented</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>JWT Auth &amp; RBAC (<code class="font-mono text-xs">app/users/</code>):</strong> Database-backed role checks for <code class="font-mono text-xs">ADMIN</code>, <code class="font-mono text-xs">DOCTOR</code>, <code class="font-mono text-xs">NURSE</code>, <code class="font-mono text-xs">PHARMACIST</code>, and <code class="font-mono text-xs">LABORATORY_STAFF</code>.</li>
+        <li><strong>Facilities, Wards &amp; Admissions (<code class="font-mono text-xs">app/facilities/</code>, <code class="font-mono text-xs">app/wards/</code>, <code class="font-mono text-xs">app/admissions/</code>):</strong> Tracks beds (<code class="font-mono text-xs">AVAILABLE</code> / <code class="font-mono text-xs">OCCUPIED</code>), prevents concurrent active admissions per patient, and frees beds on discharge.</li>
+        <li><strong>Vital Signs &amp; NEWS2 Alerts (<code class="font-mono text-xs">app/vitals/</code>, <code class="font-mono text-xs">app/clinical/alerts.py</code>):</strong> Time-series vitals and deterministic NEWS2 scoring with threshold alerts.</li>
+        <li><strong>Medications &amp; Investigations (<code class="font-mono text-xs">app/medications/</code>, <code class="font-mono text-xs">app/investigations/</code>):</strong> Prescription orders, administration logging, prioritized test orders (<code class="font-mono text-xs">ROUTINE</code>, <code class="font-mono text-xs">URGENT</code>, <code class="font-mono text-xs">STAT</code>), and result flags.</li>
+        <li><strong>Handover, Timeline, FHIR &amp; Watchdog (<code class="font-mono text-xs">app/clinical/</code>):</strong> Handover summaries (<code class="font-mono text-xs">/clinical/handover/{admission_id}</code>), chronological timelines, HL7 FHIR R4 bundle export (<code class="font-mono text-xs">/clinical/fhir/{patient_id}</code>), and watchdog checks.</li>
+        <li><strong>SHA-256 Chained Audit Log (<code class="font-mono text-xs">app/audit/</code>):</strong> Hash-linked audit rows with admin verification endpoint (<code class="font-mono text-xs">/audit/verify</code>).</li>
+        <li><strong>Demo Seeder &amp; Web Dashboard:</strong> Fictional demo data only (<code class="font-mono text-xs">app/database/seed.py</code>) and static dashboard at <code class="font-mono text-xs">/</code> (<code class="font-mono text-xs">static/index.html</code>).</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">5. Technology Stack</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Python 3.12 &amp; FastAPI:</strong> Chosen for type-hinted API routing, automatic OpenAPI docs (<code class="font-mono text-xs">/docs</code>), and fast backend development.</li>
+        <li><strong>Pydantic v2:</strong> Enforces strict request and response schema validation for clinical payloads.</li>
+        <li><strong>SQLAlchemy 2.0 &amp; Alembic:</strong> Provides explicit relational modeling and repeatable schema migrations.</li>
+        <li><strong>SQLite &amp; PostgreSQL 16:</strong> SQLite keeps local testing zero-config, while PostgreSQL + Docker Compose supports containerized deployment.</li>
+        <li><strong>pytest &amp; httpx2:</strong> Used to test API endpoints, RBAC boundaries, and clinical rules.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">6. Architecture</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">CareLink follows a layered modular architecture separating HTTP handling, authentication/RBAC, clinical business rules, and ORM persistence:</p>
+      <div class="overflow-x-auto bg-slate-100 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+        <svg viewBox="0 0 760 150" class="w-full max-w-3xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="CareLink layered architecture diagram">
+          <rect x="10" y="35" width="150" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="85" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Client / UI</text>
+          <text x="85" y="88" text-anchor="middle" fill="#64748b" font-size="11">Dashboard &amp; REST</text>
+          <line x1="160" y1="72" x2="195" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="195" y="35" width="165" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="277" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">FastAPI Routers</text>
+          <text x="277" y="88" text-anchor="middle" fill="#64748b" font-size="11">JWT Auth &amp; RBAC</text>
+          <line x1="360" y1="72" x2="395" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="395" y="35" width="170" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="480" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Service Layer</text>
+          <text x="480" y="88" text-anchor="middle" fill="#64748b" font-size="11">NEWS2, Audit, Rules</text>
+          <line x1="565" y1="72" x2="600" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="600" y="35" width="150" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="675" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">SQLAlchemy ORM</text>
+          <text x="675" y="88" text-anchor="middle" fill="#64748b" font-size="11">SQLite / PostgreSQL</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">7. Database Design</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        The relational schema defines 14 SQLAlchemy models across clinical and operational domains:
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono">
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">users &rarr; role-governed staff records</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">facilities &rarr; wards &rarr; beds</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">patients &rarr; next_of_kins</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">admissions (links patient, ward, bed, staff)</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">vital_signs &amp; clinical_notes &rarr; admissions</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">medication_orders &rarr; medication_administrations</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">investigation_orders &rarr; investigation_results</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">audit_logs (previous_hash &rarr; current_hash)</div>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">8. Technical Challenges &amp; Solutions</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Preventing bed state drift on admission/discharge:</strong> Wrapped admission creation, bed status updates (<code class="font-mono text-xs">AVAILABLE &harr; OCCUPIED</code>), and audit logging inside database transactions with validation preventing duplicate active admissions.</li>
+        <li><strong>SQLite foreign key enforcement:</strong> Enabled <code class="font-mono text-xs">PRAGMA foreign_keys=ON</code> via SQLAlchemy connection event listeners in <code class="font-mono text-xs">app/database/connection.py</code> so SQLite enforces referential integrity consistently with PostgreSQL.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">9. Testing</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        Automated tests live under <code class="font-mono text-xs">carelink/tests/</code> covering authentication, RBAC boundaries, admissions, vitals safety, medications, audit chaining, FHIR export, clinical watchdog sweeps, and patient journeys.
+      </p>
+      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">cd carelink/carelink
+pytest -v</pre>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Note: In the GitHub Actions CI pipeline (<code class="font-mono">.github/workflows/ci.yml</code>), the pytest suite and PostgreSQL migration jobs run on Python 3.12; local execution was not run in the current documentation session because <code class="font-mono">pytest</code> is not installed in this container.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">10. What I Learned</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Designing CareLink reinforced how to translate real clinical safety workflows into modular FastAPI services, enforce permissions at the dependency/service boundary rather than trusting client payloads, and keep local SQLite and PostgreSQL behaviors aligned using Alembic and SQLAlchemy 2.0.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">11. Future Improvements</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Build a richer frontend client separated from static HTML for ward nurses and clinicians.</li>
+        <li>Explore safe, human-reviewed AI summaries for shift handovers using structured clinical notes.</li>
+        <li>Complete production container deployment and automated end-to-end UI testing.</li>
+      </ul>
+    </section>
+
+    <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+      <a href="../index.html#projects" class="text-slate-600 dark:text-slate-400 hover:text-teal-500">&larr; All Projects</a>
+      <a href="tournament-lab.html" class="font-semibold text-teal-600 dark:text-teal-400 hover:underline">Next: TournamentLab Case Study &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+  </script>
+</body>
+</html>

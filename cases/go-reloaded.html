@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go-Reloaded Case Study | Adanu Oche Gabriel</title>
+  <meta name="description" content="Technical case study for Go-Reloaded — a Go text processing and parsing utility built with Go's standard library.">
+  <meta property="og:title" content="Go-Reloaded Case Study | Adanu Oche Gabriel">
+  <meta property="og:description" content="Go text processing, tokenization, numeric base conversion, and punctuation normalization utility.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], mono: ['Fira Code', 'monospace'] } } } }
+  </script>
+  <style>
+    .surface-card { background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .dark .surface-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-teal-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-teal-700"></i>
+        </button>
+        <a href="https://github.com/Aocheg/go-reloaded" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>Source Code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Case Study 03</span>
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Status: Completed</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mb-3">Go-Reloaded</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300">Text Processing &amp; Transformation Utility in Go</p>
+    </div>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">1. Project Overview</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Go-Reloaded is a command-line text transformation utility written in Go's standard library. It reads an input text file, parses inline formatting directives, normalizes punctuation and quotes, corrects indefinite articles, and writes the cleaned text to an output file.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">2. Problem Statement</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Unformatted plain text containing inline base/case tags (<code class="font-mono text-xs">(hex)</code>, <code class="font-mono text-xs">(up, 2)</code>), misplaced spaces around punctuation, awkward quote spacing, and <code class="font-mono text-xs">a</code> before vowel sounds requires ordered, deterministic text normalization.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">3. Project Goals</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Implement reliable file I/O and text transformation using only Go's standard library.</li>
+        <li>Break text manipulation into pure, testable functions.</li>
+        <li>Preserve special grouped punctuation (<code class="font-mono text-xs">...</code>, <code class="font-mono text-xs">!?</code>) and paired apostrophe spacing.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">4. Features Implemented</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Numeric conversions: <code class="font-mono text-xs">(hex)</code> and <code class="font-mono text-xs">(bin)</code> to decimal via <code class="font-mono text-xs">strconv.ParseInt</code>.</li>
+        <li>Case modifiers: <code class="font-mono text-xs">(up)</code>, <code class="font-mono text-xs">(low)</code>, <code class="font-mono text-xs">(cap)</code> and multi-word <code class="font-mono text-xs">(up, n)</code>, <code class="font-mono text-xs">(low, n)</code>, <code class="font-mono text-xs">(cap, n)</code>.</li>
+        <li>Punctuation attachment for <code class="font-mono text-xs">. , ! ? : ;</code> plus grouped <code class="font-mono text-xs">...</code> and <code class="font-mono text-xs">!?</code>.</li>
+        <li>Apostrophe state tracking to trim inner spaces inside <code class="font-mono text-xs">'quoted text'</code>.</li>
+        <li>Article correction converting <code class="font-mono text-xs">a / A</code> to <code class="font-mono text-xs">an / An</code> before words beginning with <code class="font-mono text-xs">a, e, i, o, u, h</code>.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">5. Technology Stack</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Go (Standard Library: <code class="font-mono text-xs">os</code>, <code class="font-mono text-xs">strings</code>, <code class="font-mono text-xs">strconv</code>, <code class="font-mono text-xs">unicode</code>):</strong> Chosen for strong typing, fast string processing, and zero external dependencies.</li>
+        <li><strong>Go <code class="font-mono text-xs">testing</code> package:</strong> Used for unit tests across each pipeline stage.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">6. Architecture</h2>
+      <div class="overflow-x-auto bg-slate-100 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+        <svg viewBox="0 0 760 150" class="w-full max-w-3xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="Go-Reloaded pipeline diagram">
+          <rect x="10" y="35" width="150" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="85" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Tokenize</text>
+          <text x="85" y="88" text-anchor="middle" fill="#64748b" font-size="11">Split words &amp; marks</text>
+          <line x1="160" y1="72" x2="195" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="195" y="35" width="170" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="280" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">ApplyModifiers</text>
+          <text x="280" y="88" text-anchor="middle" fill="#64748b" font-size="11">hex, bin, up/low/cap</text>
+          <line x1="365" y1="72" x2="400" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="400" y="35" width="155" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="477" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">FixAAn</text>
+          <text x="477" y="88" text-anchor="middle" fill="#64748b" font-size="11">a &rarr; an before vowels</text>
+          <line x1="555" y1="72" x2="590" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="590" y="35" width="160" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="670" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Rebuild</text>
+          <text x="670" y="88" text-anchor="middle" fill="#64748b" font-size="11">Punctuation &amp; quotes</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">7. Data Flow &amp; File I/O</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        No database is required; the utility operates on plain-text files (<code class="font-mono text-xs">sample.txt</code> &rarr; <code class="font-mono text-xs">result.txt</code>) via <code class="font-mono text-xs">os.ReadFile</code> and <code class="font-mono text-xs">os.WriteFile</code>.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">8. Technical Challenges &amp; Solutions</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Distinguishing opening vs. closing apostrophes:</strong> Tracked an <code class="font-mono text-xs">insideQuote</code> boolean toggle in <code class="font-mono text-xs">Rebuild()</code> so opening quotes attach cleanly to the following word while closing quotes attach to the preceding word and add trailing space.</li>
+        <li><strong>Multi-word modifier lookback bounds:</strong> Added boundary checks (<code class="font-mono text-xs">len(result)-1-j &gt;= 0</code>) when applying <code class="font-mono text-xs">(up, n)</code> so directives near the start of a file never panic out of bounds.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">9. Testing</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        Unit tests covering <code class="font-mono text-xs">Capitalize</code>, <code class="font-mono text-xs">FixAAn</code>, <code class="font-mono text-xs">ApplyModifiers</code>, <code class="font-mono text-xs">Tokenize</code>, and <code class="font-mono text-xs">Rebuild</code> are written in <code class="font-mono text-xs">reloaded-uni-test.go</code>. (Go requires a <code class="font-mono text-xs">*_test.go</code> filename suffix for <code class="font-mono text-xs">go test</code> auto-discovery; tests were not executed locally in this environment because the Go toolchain is not installed here.)
+      </p>
+      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">go run . sample.txt result.txt</pre>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">10. What I Learned</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Decomposing string processing into discrete tokenization, transformation, and reconstruction passes makes edge cases far easier to reason about and test individually in Go.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">11. Future Improvements</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Rename <code class="font-mono text-xs">reloaded-uni-test.go</code> to <code class="font-mono text-xs">reloaded_test.go</code> and expand table-driven edge-case tests.</li>
+        <li>Support streaming large files with <code class="font-mono text-xs">bufio.Scanner</code> and explicit CLI error output on invalid arguments.</li>
+      </ul>
+    </section>
+
+    <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+      <a href="tournament-lab.html" class="text-slate-600 dark:text-slate-400 hover:text-teal-500">&larr; Prev: TournamentLab</a>
+      <a href="payrool.html" class="font-semibold text-teal-600 dark:text-teal-400 hover:underline">Next: Payrool Case Study &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+  </script>
+</body>
+</html>

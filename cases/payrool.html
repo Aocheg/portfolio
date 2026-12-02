@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payrool Case Study | Adanu Oche Gabriel</title>
+  <meta name="description" content="Technical case study for Payrool — a Go and SQLite student allowance management REST API with JWT authentication, RBAC, and attendance-based payroll calculation.">
+  <meta property="og:title" content="Payrool Case Study | Adanu Oche Gabriel">
+  <meta property="og:description" content="Go student allowance management API with layered architecture, SQLite, JWT/RBAC, and 70% attendance eligibility.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], mono: ['Fira Code', 'monospace'] } } } }
+  </script>
+  <style>
+    .surface-card { background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .dark .surface-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-teal-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-teal-700"></i>
+        </button>
+        <a href="https://github.com/Aocheg/pay-roll" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>Source Code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Case Study 04</span>
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Status: Completed</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mb-3">Payrool</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300">Student Allowance Management System</p>
+    </div>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">1. Project Overview</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Payrool is a RESTful backend API built in Go with an embedded SQLite database to manage student registration, daily attendance logging, attendance-threshold eligibility evaluation, and multi-stage allowance calculation, approval, and disbursement.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">2. Problem Statement</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Calculating student stipends manually from attendance sheets is slow, error-prone, and makes it difficult to enforce consistent eligibility rules and separation of duties between attendance officers and payroll approvers.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">3. Project Goals</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Automate gross stipend computation using verifiable attendance records and a 70% threshold.</li>
+        <li>Enforce role-based authorization across <code class="font-mono text-xs">admin</code>, <code class="font-mono text-xs">manager</code>, <code class="font-mono text-xs">attendance_officer</code>, and <code class="font-mono text-xs">staff</code>.</li>
+        <li>Structure the Go backend cleanly into handlers, services, and repositories with minimal external dependencies.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">4. Features Implemented</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>JWT Auth &amp; Bcrypt (<code class="font-mono text-xs">internal/user/</code>):</strong> Registration, login, password hashing, and custom JWT signing/verification.</li>
+        <li><strong>RBAC Middleware (<code class="font-mono text-xs">user.RequireRole(...)</code>):</strong> Route-level role enforcement in <code class="font-mono text-xs">cmd/server/main.go</code>.</li>
+        <li><strong>Student &amp; Attendance APIs (<code class="font-mono text-xs">internal/student/</code>, <code class="font-mono text-xs">internal/attendance/</code>):</strong> Student CRUD with daily rates and attendance tracking (<code class="font-mono text-xs">present</code>, <code class="font-mono text-xs">absent</code>, <code class="font-mono text-xs">late</code>, <code class="font-mono text-xs">excused</code>).</li>
+        <li><strong>Eligibility &amp; Payroll Lifecycle (<code class="font-mono text-xs">internal/eligibility/</code>, <code class="font-mono text-xs">internal/payroll/</code>):</strong> Evaluates &ge; 70% attendance eligibility and manages <code class="font-mono text-xs">pending &rarr; approved &rarr; paid</code> transitions.</li>
+        <li><strong>Health &amp; Readiness Endpoints:</strong> <code class="font-mono text-xs">/health</code> and <code class="font-mono text-xs">/ready</code> (verifying SQLite connectivity).</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">5. Technology Stack</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Go (<code class="font-mono text-xs">net/http</code>):</strong> Built directly on Go's standard HTTP server and ServeMux to master routing and middleware fundamentals.</li>
+        <li><strong>SQLite (<code class="font-mono text-xs">modernc.org/sqlite</code>):</strong> Pure-Go embedded SQL database requiring no CGO or external database server.</li>
+        <li><strong><code class="font-mono text-xs">golang.org/x/crypto</code>:</strong> Bcrypt hashing for user credentials.</li>
+        <li><strong>Go <code class="font-mono text-xs">testing</code> &amp; <code class="font-mono text-xs">net/http/httptest</code>:</strong> Unit and HTTP handler tests across core packages.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">6. Architecture</h2>
+      <div class="overflow-x-auto bg-slate-100 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+        <svg viewBox="0 0 760 150" class="w-full max-w-3xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="Payrool layered architecture diagram">
+          <rect x="10" y="35" width="160" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="90" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">net/http &amp; RBAC</text>
+          <text x="90" y="88" text-anchor="middle" fill="#64748b" font-size="11">cmd/server/main.go</text>
+          <line x1="170" y1="72" x2="205" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="205" y="35" width="155" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="282" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Handlers</text>
+          <text x="282" y="88" text-anchor="middle" fill="#64748b" font-size="11">JSON I/O &amp; HTTP</text>
+          <line x1="360" y1="72" x2="395" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="395" y="35" width="165" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="477" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Services</text>
+          <text x="477" y="88" text-anchor="middle" fill="#64748b" font-size="11">70% Eligibility &amp; Rules</text>
+          <line x1="560" y1="72" x2="595" y2="72" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="595" y="35" width="155" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="672" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Repositories</text>
+          <text x="672" y="88" text-anchor="middle" fill="#64748b" font-size="11">SQLite (payrool.db)</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">7. Database Design</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        Initialized automatically in <code class="font-mono text-xs">internal/database/database.go</code> across four relational SQLite tables:
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono">
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">users (id, username, password_hash, role, active)</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">students (id, student_no, full_name, daily_rate, active)</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">attendance (UNIQUE(student_id, attendance_date), status)</div>
+        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">payroll (UNIQUE(student_id, period_start, period_end), eligible, gross_amount, payment_status)</div>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">8. Technical Challenges &amp; Solutions</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li><strong>Preventing duplicate attendance &amp; duplicate payroll runs:</strong> Added database-level <code class="font-mono text-xs">UNIQUE</code> constraints on <code class="font-mono text-xs">(student_id, attendance_date)</code> and <code class="font-mono text-xs">(student_id, period_start, period_end)</code> paired with service-layer validation.</li>
+        <li><strong>Role isolation with standard <code class="font-mono text-xs">net/http</code>:</strong> Implemented composable <code class="font-mono text-xs">user.RequireRole(...)</code> middleware wrapping <code class="font-mono text-xs">http.HandlerFunc</code> endpoints cleanly in <code class="font-mono text-xs">main.go</code>.</li>
+      </ul>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">9. Testing</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        Automated test files cover <code class="font-mono text-xs">internal/student</code> (service, repository, handler), <code class="font-mono text-xs">internal/attendance</code>, and <code class="font-mono text-xs">internal/payroll</code>. (Tests were not executed locally in this environment because Go is not installed in this container.)
+      </p>
+      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">go test ./... -v</pre>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">10. What I Learned</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Structuring a Go API with explicit dependency injection (<code class="font-mono text-xs">NewRepository &rarr; NewService &rarr; NewHandler</code>) makes each layer independently testable using <code class="font-mono text-xs">httptest</code> and in-memory or temporary SQLite databases.
+      </p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">11. Future Improvements</h2>
+      <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <li>Externalize database path and configuration cleanly via environment variables for PostgreSQL support.</li>
+        <li>Add pagination and CSV/PDF export for monthly payroll summaries.</li>
+      </ul>
+    </section>
+
+    <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+      <a href="go-reloaded.html" class="text-slate-600 dark:text-slate-400 hover:text-teal-500">&larr; Prev: Go-Reloaded</a>
+      <a href="../index.html#projects" class="font-semibold text-teal-600 dark:text-teal-400 hover:underline">Back to All Projects &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+  </script>
+</body>
+</html>
