@@ -12,7 +12,7 @@
   <style>
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; color: black !important; font-size: 10pt; padding: 0 !important; }
+      body { background: white !important; color: black !important; font-size: 9.8pt; padding: 0 !important; }
       .page-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
     }
   </style>
@@ -33,7 +33,7 @@
   <main class="page-card max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-8 sm:p-12">
 
     <!-- Header Block -->
-    <header class="border-b border-slate-200 pb-6 mb-6">
+    <header class="border-b border-slate-200 pb-5 mb-5">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Adanu Oche Gabriel</h1>
@@ -54,48 +54,66 @@
     </header>
 
     <!-- Professional Summary -->
-    <section class="mb-6">
+    <section class="mb-5">
       <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2">Professional Summary</h2>
       <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
-        Aspiring Full-Stack AI-Native Engineer and software engineering fellow at <strong>Learn2Earn NG</strong>, currently focused on backend development using <strong>Python</strong> and <strong>Go</strong>. Experienced in designing REST APIs, database-backed applications, and automated unit tests across practical projects including <strong>CareLink</strong>, <strong>TournamentLab</strong>, <strong>Go-Reloaded</strong>, and <strong>Payrool</strong>. Actively expanding into frontend development and AI application engineering (LLMs, RAG, AI agents, and workflow automation). Background as a <strong>Registered Nurse (B.N.Sc., RN)</strong> brings clinical understanding of healthcare workflows, patient safety, and human-centred software design. Open to software engineering internships, mentorship, and collaborative opportunities.
+        Aspiring Full-Stack AI-Native Engineer and software engineering fellow at <strong>Learn2Earn NG</strong>, focused on backend engineering with <strong>Python</strong> and <strong>Go</strong>. Designed and built 4 backend and CLI applications with automated GitHub Actions CI pipelines, Docker containerization, PostgreSQL/SQLite persistence, and OpenAPI/Swagger documentation (<strong>CareLink</strong>, <strong>TournamentLab</strong>, <strong>Go-Reloaded</strong>, and <strong>Payrool</strong>). Expanding into frontend development, cloud infrastructure (preparing for AWS Certified Cloud Practitioner), and AI engineering (LLMs, RAG, AI agents). Background as a <strong>Registered Nurse (B.N.Sc., RN)</strong> informs human-centred, safety-oriented software design.
       </p>
     </section>
 
     <!-- Technical Skills -->
-    <section class="mb-6">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-3">Technical Skills</h2>
+    <section class="mb-5">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2.5">Technical Skills</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
         <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
           <strong class="text-slate-900 block mb-1">Currently Using (Projects):</strong>
-          <span class="text-slate-600">Python, Go, FastAPI, REST APIs, Backend Logic, API Validation, SQLite, SQL, Git, GitHub, Linux, Unit Testing (pytest, unittest, Go testing), Debugging.</span>
+          <span class="text-slate-600">Python, Go, FastAPI, REST APIs, Backend Logic, API Validation, SQLite, SQL, Git, GitHub, GitHub Actions CI, Linux, Unit Testing (pytest, unittest, Go testing), Debugging.</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
           <strong class="text-slate-900 block mb-1">Familiar With:</strong>
-          <span class="text-slate-600">JavaScript, Authentication &amp; RBAC (JWT), SQLAlchemy, Alembic, PostgreSQL, Docker.</span>
+          <span class="text-slate-600">JavaScript, Authentication &amp; RBAC (JWT), SQLAlchemy, Alembic, PostgreSQL 16, Docker, Docker Compose, OpenAPI / Swagger UI, Render deployment configs.</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 sm:col-span-2">
-          <strong class="text-slate-900 block mb-1">Currently Learning (AI Engineering &amp; Full-Stack Focus):</strong>
-          <span class="text-slate-600">Frontend application development, LLM Integration, Retrieval-Augmented Generation (RAG), AI Agents, Workflow Automation.</span>
+          <strong class="text-slate-900 block mb-1">Currently Learning:</strong>
+          <span class="text-slate-600">Frontend development, Cloud Foundations (AWS Certified Cloud Practitioner prep), LLM Integration, Retrieval-Augmented Generation (RAG), AI Agents, Workflow Automation.</span>
         </div>
       </div>
     </section>
 
-    <!-- Featured Engineering Projects (Exact Uniform Order) -->
-    <section class="mb-6">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-3">Featured Projects</h2>
+    <!-- Fellowship Experience with Measurable Outcomes -->
+    <section class="mb-5">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2.5">Technical Experience</h2>
+      <div class="border-l-2 border-teal-600 pl-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">Software Engineering Fellow &mdash; Learn2Earn NG</h3>
+          <span class="text-xs font-mono text-slate-600">2026 &ndash; Present</span>
+        </div>
+        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 mt-1.5 leading-relaxed">
+          <li>Architected and delivered 4 Python and Go software systems spanning 10 FastAPI domain modules, 18 relational tables across CareLink and Payrool, and standard-library scheduling and lexical utilities.</li>
+          <li>Implemented automated GitHub Actions CI/CD pipelines across 3 repositories verifying <strong>165 pytest tests</strong> (CareLink), <strong>38 unittest tests</strong> (TournamentLab), and <strong>29 Go unit/HTTP tests</strong> (Payrool).</li>
+          <li>Configured multi-container Docker Compose (<code class="text-xs font-mono">PostgreSQL 16</code> + FastAPI), multi-stage Go Docker images, OpenAPI/Swagger interactive docs, and <code class="text-xs font-mono">render.yaml</code> cloud deployment blueprints.</li>
+        </ul>
+      </div>
+    </section>
 
-      <div class="space-y-4">
+    <!-- Featured Projects (Exact Uniform Order) -->
+    <section class="mb-5">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2.5">Featured Projects &amp; API Documentation</h2>
+
+      <div class="space-y-3.5">
         <!-- 1. CareLink -->
         <div class="border-l-2 border-teal-600 pl-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <h3 class="text-sm sm:text-base font-bold text-slate-900">1. CareLink &mdash; Healthcare Workflow &amp; Clinical Continuity Platform</h3>
             <span class="text-xs font-mono text-slate-600">github.com/Aocheg/carelink</span>
           </div>
-          <p class="text-xs font-medium text-teal-800 mb-1.5">Python &middot; FastAPI &middot; SQLAlchemy &middot; SQLite / PostgreSQL &middot; Docker</p>
+          <p class="text-xs font-medium text-teal-800 mb-1">
+            Python &middot; FastAPI &middot; SQLAlchemy &middot; PostgreSQL 16 / SQLite &middot; Docker &middot; Render &middot;
+            <a href="https://aocheg.github.io/portfolio/docs/carelink-api.html" target="_blank" rel="noopener noreferrer" class="underline text-teal-700">Swagger / OpenAPI Docs</a>
+          </p>
           <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 leading-relaxed">
-            <li>Built a modular FastAPI backend supporting patient registration, ward/bed allocation, vital signs tracking, medication administration, and diagnostic investigations.</li>
-            <li>Implemented JWT authentication and server-enforced Role-Based Access Control (RBAC) across clinical staff roles.</li>
-            <li>Added deterministic NEWS2 early warning alerts, shift handover summaries, unified patient timelines, HL7 FHIR R4 export, and SHA-256 hash-chained audit logs.</li>
+            <li>Built a 10-module FastAPI backend with 14 SQLAlchemy tables supporting inpatient admissions, bed allocation, NEWS2 vital alerts, medications, investigations, shift handovers, HL7 FHIR R4 export, and SHA-256 audit chaining.</li>
+            <li>Configured multi-container Docker Compose (<code class="text-xs font-mono">api</code> + <code class="text-xs font-mono">postgres:16-alpine</code>), <code class="text-xs font-mono">render.yaml</code> cloud blueprint, and GitHub Actions CI verifying <strong>165 passing tests</strong>, PostgreSQL migrations, and container <code class="text-xs font-mono">/health</code> checks.</li>
           </ul>
         </div>
 
@@ -105,11 +123,10 @@
             <h3 class="text-sm sm:text-base font-bold text-slate-900">2. TournamentLab &mdash; Tournament Scheduling &amp; Rankings System</h3>
             <span class="text-xs font-mono text-slate-600">github.com/Aocheg/tournament-lab</span>
           </div>
-          <p class="text-xs font-medium text-teal-800 mb-1.5">Python &middot; JSON &middot; Unit Testing (unittest)</p>
+          <p class="text-xs font-medium text-teal-800 mb-1">Python &middot; JSON &middot; GitHub Actions CI</p>
           <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 leading-relaxed">
-            <li>Built a standard-library Python CLI application for team registration, deterministic single round-robin fixture generation, and dynamic league standings.</li>
-            <li>Enforced strict score validation, multi-key tie-breaking, and validate-before-mutate JSON persistence (<code class="text-xs font-mono">schema_version=1</code>).</li>
-            <li>Verified with 38 passing unit and integration tests via <code class="text-xs font-mono">python3 -m unittest discover -s tests -v</code>.</li>
+            <li>Built an 8-module standard-library Python CLI for team registration, deterministic round-robin scheduling, dynamic standings, and validate-before-mutate JSON persistence (<code class="text-xs font-mono">schema_version=1</code>).</li>
+            <li>Verified with <strong>38 passing unit and integration tests</strong> automated via GitHub Actions across Python 3.11 and 3.12.</li>
           </ul>
         </div>
 
@@ -119,10 +136,9 @@
             <h3 class="text-sm sm:text-base font-bold text-slate-900">3. Go-Reloaded &mdash; Text Processing &amp; Transformation Utility</h3>
             <span class="text-xs font-mono text-slate-600">github.com/Aocheg/go-reloaded</span>
           </div>
-          <p class="text-xs font-medium text-teal-800 mb-1.5">Go (Standard Library)</p>
+          <p class="text-xs font-medium text-teal-800 mb-1">Go (Standard Library)</p>
           <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 leading-relaxed">
-            <li>Implemented a Go CLI pipeline (<code class="text-xs font-mono">Tokenize &rarr; ApplyModifiers &rarr; FixAAn &rarr; Rebuild</code>) handling hex/binary conversions, word case tags, punctuation rules, quote spacing, and <code class="text-xs font-mono">a &rarr; an</code> correction.</li>
-            <li>Authored unit test functions using Go's <code class="text-xs font-mono">testing</code> package covering core transformation rules.</li>
+            <li>Implemented a 4-stage Go CLI pipeline (<code class="text-xs font-mono">Tokenize &rarr; ApplyModifiers &rarr; FixAAn &rarr; Rebuild</code>) handling hex/binary conversions, case transforms, punctuation spacing, quotes, and <code class="text-xs font-mono">a &rarr; an</code> rules.</li>
           </ul>
         </div>
 
@@ -132,41 +148,32 @@
             <h3 class="text-sm sm:text-base font-bold text-slate-900">4. Payrool &mdash; Student Allowance Management System</h3>
             <span class="text-xs font-mono text-slate-600">github.com/Aocheg/pay-roll</span>
           </div>
-          <p class="text-xs font-medium text-teal-800 mb-1.5">Go &middot; SQLite (modernc.org/sqlite) &middot; REST API</p>
+          <p class="text-xs font-medium text-teal-800 mb-1">
+            Go &middot; SQLite &middot; Docker &middot; Render &middot; GitHub Actions CI &middot;
+            <a href="https://aocheg.github.io/portfolio/docs/payrool-api.html" target="_blank" rel="noopener noreferrer" class="underline text-teal-700">Swagger / OpenAPI Docs</a>
+          </p>
           <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 leading-relaxed">
-            <li>Built a layered Go REST API (<code class="text-xs font-mono">handler &rarr; service &rarr; repository</code>) using <code class="text-xs font-mono">net/http</code> and embedded SQLite persistence.</li>
-            <li>Implemented bcrypt password hashing, custom JWT authentication, RBAC middleware, 70% attendance eligibility logic, and payroll approval/disbursement workflows.</li>
+            <li>Built a 5-package layered Go REST API (<code class="text-xs font-mono">handler &rarr; service &rarr; repository</code>) with custom JWT/bcrypt auth, 4-role RBAC, 70% attendance eligibility, pending payroll recalculation, and <code class="text-xs font-mono">pending &rarr; approved &rarr; paid</code> state validation.</li>
+            <li>Packaged with multi-stage <code class="text-xs font-mono">Dockerfile</code>, <code class="text-xs font-mono">docker-compose.yml</code>, <code class="text-xs font-mono">render.yaml</code>, embedded <code class="text-xs font-mono">/docs</code> Swagger UI, and GitHub Actions CI verifying <code class="text-xs font-mono">go vet</code> and <strong>29 Go tests</strong>.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- Training, Education & Background -->
-    <section class="border-t border-slate-200 pt-5">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-3">Education &amp; Professional Background</h2>
-      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+    <section class="border-t border-slate-200 pt-4">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2.5">Education &amp; Professional Background</h2>
+      <div class="space-y-2 text-xs sm:text-sm text-slate-700">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-          <div>
-            <strong>Software Engineering Fellowship</strong> &mdash; Learn2Earn NG
-          </div>
-          <span class="text-xs font-mono text-slate-600">2026 &ndash; Present</span>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-          <div>
-            <strong>Bachelor of Nursing Science (B.N.Sc.)</strong> &mdash; Benue State University
-          </div>
+          <div><strong>Bachelor of Nursing Science (B.N.Sc.)</strong> &mdash; Benue State University</div>
           <span class="text-xs font-mono text-slate-600">Nursing Degree</span>
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-          <div>
-            <strong>Registered Nurse (RN)</strong> &mdash; Licensed Clinical Practitioner
-          </div>
-          <span class="text-xs font-mono text-teal-700 font-semibold">Clinical Background</span>
+          <div><strong>Registered Nurse (RN)</strong> &mdash; Licensed Clinical Practitioner</div>
+          <span class="text-xs font-mono text-teal-700 font-semibold">Healthcare Domain</span>
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-          <div>
-            <strong>Mental Health Advocacy</strong> &mdash; Resilient Mental Health Network (RMHN)
-          </div>
+          <div><strong>Mental Health Advocacy</strong> &mdash; Resilient Mental Health Network (RMHN)</div>
           <span class="text-xs font-mono text-slate-600">Advocacy Involvement</span>
         </div>
       </div>

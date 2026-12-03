@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payrool API Documentation (Swagger / OpenAPI) | Adanu Oche Gabriel</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; }
+    .topbar-banner { background: #0f172a; color: #f8fafc; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar-banner a { color: #2dd4bf; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .topbar-banner a:hover { text-decoration: underline; }
+    .note-bar { background: #ecfeff; border-bottom: 1px solid #a5f3fc; color: #0f766e; padding: 10px 20px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="topbar-banner">
+    <div>
+      <strong>Payrool &mdash; OpenAPI 3.0 Specification</strong>
+    </div>
+    <div style="display:flex; gap:16px;">
+      <a href="../cases/payrool.html">&larr; Payrool Case Study</a>
+      <a href="../index.html#projects">Portfolio</a>
+      <a href="https://github.com/Aocheg/pay-roll" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+    </div>
+  </div>
+  <div class="note-bar">
+    Interactive OpenAPI / Swagger documentation embedded directly in Payrool at <code>/docs</code>. Run locally with <code>docker compose up --build</code> (<code>http://localhost:8080/docs</code>) or deploy via <code>render.yaml</code>.
+  </div>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({ url: './payrool-openapi.json', dom_id: '#swagger-ui' });
+  </script>
+</body>
+</html>

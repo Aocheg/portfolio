@@ -1,0 +1,223 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CARELINK — Clinical Continuity & Hospital Workflow API",
+    "version": "0.1.0",
+    "description": "FastAPI backend for inpatient admissions, bed management, NEWS2 vital signs early warning alerts, medication administration, diagnostic investigations, shift handover summaries, HL7 FHIR R4 export, and SHA-256 chained audit verification."
+  },
+  "servers": [
+    { "url": "http://localhost:8000", "description": "Local Uvicorn / Docker Compose server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service health check",
+        "tags": ["Health"],
+        "responses": { "200": { "description": "Healthy status payload" } }
+      }
+    },
+    "/users/login": {
+      "post": {
+        "summary": "Authenticate clinical staff user and obtain JWT token",
+        "tags": ["Users"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": { "type": "string", "example": "dr.adams" },
+                  "password": { "type": "string", "example": "DoctorPassword123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Bearer access token returned" }, "401": { "description": "Invalid credentials" } }
+      }
+    },
+    "/users/me": {
+      "get": {
+        "summary": "Get currently authenticated staff user",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Authenticated user profile" } }
+      }
+    },
+    "/facilities/": {
+      "get": {
+        "summary": "List healthcare facilities",
+        "tags": ["Facilities"],
+        "responses": { "200": { "description": "Facilities list" } }
+      },
+      "post": {
+        "summary": "Create a healthcare facility",
+        "tags": ["Facilities"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Facility created" } }
+      }
+    },
+    "/wards/": {
+      "get": {
+        "summary": "List hospital wards",
+        "tags": ["Wards & Beds"],
+        "responses": { "200": { "description": "Wards list" } }
+      },
+      "post": {
+        "summary": "Create a hospital ward",
+        "tags": ["Wards & Beds"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Ward created" } }
+      }
+    },
+    "/wards/{ward_id}/beds": {
+      "get": {
+        "summary": "List beds and occupancy status for a ward",
+        "tags": ["Wards & Beds"],
+        "parameters": [{ "name": "ward_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Beds in ward" } }
+      }
+    },
+    "/patients/": {
+      "get": {
+        "summary": "List registered patients",
+        "tags": ["Patients"],
+        "responses": { "200": { "description": "Patient list" } }
+      },
+      "post": {
+        "summary": "Register a new patient",
+        "tags": ["Patients"],
+        "responses": { "201": { "description": "Patient created" } }
+      }
+    },
+    "/patients/search": {
+      "get": {
+        "summary": "Search patients by name or hospital identifier",
+        "tags": ["Patients"],
+        "responses": { "200": { "description": "Matching patients" } }
+      }
+    },
+    "/admissions/": {
+      "get": {
+        "summary": "List inpatient admissions",
+        "tags": ["Admissions"],
+        "responses": { "200": { "description": "Admissions list" } }
+      },
+      "post": {
+        "summary": "Admit patient to a ward bed (marks bed OCCUPIED)",
+        "tags": ["Admissions"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Admission created" } }
+      }
+    },
+    "/admissions/{admission_id}/discharge": {
+      "post": {
+        "summary": "Discharge patient and release bed (Doctor/Admin RBAC)",
+        "tags": ["Admissions"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "admission_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Patient discharged" } }
+      }
+    },
+    "/vitals/": {
+      "post": {
+        "summary": "Record physiological vital signs and compute NEWS2 risk",
+        "tags": ["Vitals"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Vital signs recorded" } }
+      }
+    },
+    "/vitals/admission/{admission_id}": {
+      "get": {
+        "summary": "Get time-series vital signs for an admission",
+        "tags": ["Vitals"],
+        "parameters": [{ "name": "admission_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Vital signs list" } }
+      }
+    },
+    "/medications/": {
+      "post": {
+        "summary": "Prescribe a medication order (Doctor/Admin RBAC)",
+        "tags": ["Medications"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Medication ordered" } }
+      }
+    },
+    "/medications/administrations": {
+      "post": {
+        "summary": "Record medication administration (ADMINISTERED/REFUSED/HELD)",
+        "tags": ["Medications"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Administration logged" } }
+      }
+    },
+    "/investigations/orders": {
+      "post": {
+        "summary": "Order a diagnostic investigation (ROUTINE/URGENT/STAT)",
+        "tags": ["Investigations"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Investigation ordered" } }
+      }
+    },
+    "/investigations/results": {
+      "post": {
+        "summary": "Record diagnostic investigation result (Laboratory Staff RBAC)",
+        "tags": ["Investigations"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Result recorded" } }
+      }
+    },
+    "/clinical/handover/{admission_id}": {
+      "get": {
+        "summary": "Generate aggregated shift handover summary",
+        "tags": ["Clinical Continuity"],
+        "parameters": [{ "name": "admission_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Shift handover summary" } }
+      }
+    },
+    "/clinical/timeline/{admission_id}": {
+      "get": {
+        "summary": "Retrieve unified chronological patient timeline",
+        "tags": ["Clinical Continuity"],
+        "parameters": [{ "name": "admission_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Chronological timeline events" } }
+      }
+    },
+    "/clinical/alerts/{admission_id}": {
+      "get": {
+        "summary": "Evaluate NEWS2 clinical early warning alerts",
+        "tags": ["Clinical Continuity"],
+        "parameters": [{ "name": "admission_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Clinical alerts" } }
+      }
+    },
+    "/clinical/fhir/{patient_id}": {
+      "get": {
+        "summary": "Export patient demographics, encounters, and vitals as HL7 FHIR R4 Bundle",
+        "tags": ["Clinical Continuity"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "patient_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "HL7 FHIR R4 Collection Bundle" } }
+      }
+    },
+    "/audit/verify": {
+      "get": {
+        "summary": "Verify SHA-256 cryptographic hash chain integrity (Admin RBAC)",
+        "tags": ["Audit"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Hash chain verification result" } }
+      }
+    }
+  }
+}

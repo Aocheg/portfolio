@@ -6,7 +6,7 @@
   <title>Payrool Case Study | Adanu Oche Gabriel</title>
   <meta name="description" content="Technical case study for Payrool — a Go and SQLite student allowance management REST API with JWT authentication, RBAC, and attendance-based payroll calculation.">
   <meta property="og:title" content="Payrool Case Study | Adanu Oche Gabriel">
-  <meta property="og:description" content="Go student allowance management API with layered architecture, SQLite, JWT/RBAC, and 70% attendance eligibility.">
+  <meta property="og:description" content="Go student allowance management API with layered architecture, SQLite, JWT/RBAC, Docker, OpenAPI docs, and 29 CI-verified tests.">
   <meta property="og:type" content="article">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,11 +28,15 @@
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Back to Portfolio</span>
       </a>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
         <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" aria-label="Toggle theme">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-teal-400"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-teal-700"></i>
         </button>
+        <a href="../docs/payrool-api.html" class="px-3.5 py-2 rounded-lg border border-teal-500/40 text-teal-700 dark:text-teal-300 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-teal-500/10">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Swagger / OpenAPI</span>
+        </a>
         <a href="https://github.com/Aocheg/pay-roll" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5">
           <i data-lucide="github" class="w-3.5 h-3.5"></i>
           <span>Source Code</span>
@@ -45,16 +49,26 @@
     <div class="border-b border-slate-200 dark:border-slate-800 pb-8">
       <div class="flex flex-wrap items-center gap-2.5 mb-3">
         <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Case Study 04</span>
-        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">Status: Completed</span>
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-700 dark:text-teal-300">CI: 29 Go Tests Passed &bull; Docker &amp; Render Ready</span>
       </div>
       <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white mb-3">Payrool</h1>
-      <p class="text-lg text-slate-600 dark:text-slate-300">Student Allowance Management System</p>
+      <p class="text-lg text-slate-600 dark:text-slate-300 mb-4">Student Allowance Management System</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="../docs/payrool-api.html" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+          <span>Explore Interactive Swagger / OpenAPI Docs</span>
+        </a>
+        <a href="https://github.com/Aocheg/pay-roll/actions" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5 text-teal-500"></i>
+          <span>View GitHub Actions CI</span>
+        </a>
+      </div>
     </div>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">1. Project Overview</h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        Payrool is a RESTful backend API built in Go with an embedded SQLite database to manage student registration, daily attendance logging, attendance-threshold eligibility evaluation, and multi-stage allowance calculation, approval, and disbursement.
+        Payrool is a RESTful backend API built in Go with embedded SQLite persistence, built-in Swagger UI (<code class="font-mono text-xs">/docs</code>), multi-stage Docker containerization, Render deployment configuration (<code class="font-mono text-xs">render.yaml</code>), and GitHub Actions CI. It automates student registration, daily attendance tracking, 70% eligibility calculation, recalculation of pending runs, and role-governed payout approvals.
       </p>
     </section>
 
@@ -70,94 +84,137 @@
       <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
         <li>Automate gross stipend computation using verifiable attendance records and a 70% threshold.</li>
         <li>Enforce role-based authorization across <code class="font-mono text-xs">admin</code>, <code class="font-mono text-xs">manager</code>, <code class="font-mono text-xs">attendance_officer</code>, and <code class="font-mono text-xs">staff</code>.</li>
-        <li>Structure the Go backend cleanly into handlers, services, and repositories with minimal external dependencies.</li>
+        <li>Enforce valid payroll approval transitions (<code class="font-mono text-xs">pending &rarr; approved &rarr; paid</code>).</li>
+        <li>Package the service cleanly with Docker, OpenAPI docs, and automated CI testing.</li>
       </ul>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">4. Features Implemented</h2>
       <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        <li><strong>JWT Auth &amp; Bcrypt (<code class="font-mono text-xs">internal/user/</code>):</strong> Registration, login, password hashing, and custom JWT signing/verification.</li>
+        <li><strong>JWT Auth &amp; Bcrypt (<code class="font-mono text-xs">internal/user/</code>):</strong> Registration, login, bcrypt password hashing, and HMAC-SHA256 JWT verification.</li>
         <li><strong>RBAC Middleware (<code class="font-mono text-xs">user.RequireRole(...)</code>):</strong> Route-level role enforcement in <code class="font-mono text-xs">cmd/server/main.go</code>.</li>
         <li><strong>Student &amp; Attendance APIs (<code class="font-mono text-xs">internal/student/</code>, <code class="font-mono text-xs">internal/attendance/</code>):</strong> Student CRUD with daily rates and attendance tracking (<code class="font-mono text-xs">present</code>, <code class="font-mono text-xs">absent</code>, <code class="font-mono text-xs">late</code>, <code class="font-mono text-xs">excused</code>).</li>
-        <li><strong>Eligibility &amp; Payroll Lifecycle (<code class="font-mono text-xs">internal/eligibility/</code>, <code class="font-mono text-xs">internal/payroll/</code>):</strong> Evaluates &ge; 70% attendance eligibility and manages <code class="font-mono text-xs">pending &rarr; approved &rarr; paid</code> transitions.</li>
-        <li><strong>Health &amp; Readiness Endpoints:</strong> <code class="font-mono text-xs">/health</code> and <code class="font-mono text-xs">/ready</code> (verifying SQLite connectivity).</li>
+        <li><strong>Calculation, Recalculation &amp; State Lifecycle (<code class="font-mono text-xs">internal/eligibility/</code>, <code class="font-mono text-xs">internal/payroll/</code>):</strong> Evaluates &ge; 70% attendance eligibility, supports recalculating <code class="font-mono text-xs">pending</code> entries (<code class="font-mono text-xs">/api/payroll/recalculate</code>), and validates <code class="font-mono text-xs">pending &rarr; approved &rarr; paid</code> transitions.</li>
+        <li><strong>Embedded Swagger Docs, Health Probes &amp; Deployment:</strong> Serves <code class="font-mono text-xs">/openapi.json</code>, <code class="font-mono text-xs">/docs</code>, <code class="font-mono text-xs">/health</code>, and <code class="font-mono text-xs">/ready</code>; configured with <code class="font-mono text-xs">Dockerfile</code>, <code class="font-mono text-xs">docker-compose.yml</code>, and <code class="font-mono text-xs">render.yaml</code>.</li>
       </ul>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
-      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">5. Technology Stack</h2>
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">5. Technology Stack &amp; Deployment</h2>
       <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        <li><strong>Go (<code class="font-mono text-xs">net/http</code>):</strong> Built directly on Go's standard HTTP server and ServeMux to master routing and middleware fundamentals.</li>
-        <li><strong>SQLite (<code class="font-mono text-xs">modernc.org/sqlite</code>):</strong> Pure-Go embedded SQL database requiring no CGO or external database server.</li>
-        <li><strong><code class="font-mono text-xs">golang.org/x/crypto</code>:</strong> Bcrypt hashing for user credentials.</li>
-        <li><strong>Go <code class="font-mono text-xs">testing</code> &amp; <code class="font-mono text-xs">net/http/httptest</code>:</strong> Unit and HTTP handler tests across core packages.</li>
+        <li><strong>Go (<code class="font-mono text-xs">net/http</code>, <code class="font-mono text-xs">embed</code>):</strong> Standard HTTP server and embedded OpenAPI docs with minimal dependencies.</li>
+        <li><strong>SQLite (<code class="font-mono text-xs">modernc.org/sqlite</code>) &amp; <code class="font-mono text-xs">golang.org/x/crypto</code>:</strong> Pure-Go embedded SQL persistence (configurable via <code class="font-mono text-xs">PAYROOL_DB_PATH</code>) and bcrypt hashing.</li>
+        <li><strong>Docker, Docker Compose &amp; Render:</strong> Multi-stage Alpine container (<code class="font-mono text-xs">Dockerfile</code>) with volume persistence and <code class="font-mono text-xs">/health</code> check, plus <code class="font-mono text-xs">render.yaml</code>.</li>
+        <li><strong>GitHub Actions CI &amp; <code class="font-mono text-xs">httptest</code>:</strong> Automated <code class="font-mono text-xs">go vet</code>, 29 unit/integration tests, and binary build on every push.</li>
       </ul>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
-      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">6. Architecture</h2>
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">6. Architecture &amp; Request Lifecycle</h2>
       <div class="overflow-x-auto bg-slate-100 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
-        <svg viewBox="0 0 760 150" class="w-full max-w-3xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="Payrool layered architecture diagram">
-          <rect x="10" y="35" width="160" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
-          <text x="90" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">net/http &amp; RBAC</text>
-          <text x="90" y="88" text-anchor="middle" fill="#64748b" font-size="11">cmd/server/main.go</text>
-          <line x1="170" y1="72" x2="205" y2="72" stroke="#14b8a6" stroke-width="2"/>
-          <rect x="205" y="35" width="155" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
-          <text x="282" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Handlers</text>
-          <text x="282" y="88" text-anchor="middle" fill="#64748b" font-size="11">JSON I/O &amp; HTTP</text>
-          <line x1="360" y1="72" x2="395" y2="72" stroke="#14b8a6" stroke-width="2"/>
-          <rect x="395" y="35" width="165" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
-          <text x="477" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Services</text>
-          <text x="477" y="88" text-anchor="middle" fill="#64748b" font-size="11">70% Eligibility &amp; Rules</text>
-          <line x1="560" y1="72" x2="595" y2="72" stroke="#14b8a6" stroke-width="2"/>
-          <rect x="595" y="35" width="155" height="75" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
-          <text x="672" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Repositories</text>
-          <text x="672" y="88" text-anchor="middle" fill="#64748b" font-size="11">SQLite (payrool.db)</text>
+        <svg viewBox="0 0 820 185" class="w-full max-w-4xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="Payrool request lifecycle diagram">
+          <defs>
+            <marker id="arrowP" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#14b8a6" />
+            </marker>
+          </defs>
+          <rect x="10" y="25" width="135" height="68" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="77" y="53" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">1. HTTP Request</text>
+          <text x="77" y="73" text-anchor="middle" fill="#64748b" font-size="10">Bearer JWT + JSON</text>
+          <line x1="145" y1="59" x2="175" y2="59" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrowP)"/>
+
+          <rect x="175" y="25" width="150" height="68" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="250" y="53" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2. RequireRole()</text>
+          <text x="250" y="73" text-anchor="middle" fill="#64748b" font-size="10">Verify JWT &amp; Role</text>
+          <line x1="325" y1="59" x2="355" y2="59" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrowP)"/>
+
+          <rect x="355" y="25" width="135" height="68" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="422" y="53" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">3. Handler</text>
+          <text x="422" y="73" text-anchor="middle" fill="#64748b" font-size="10">Decode &amp; Respond</text>
+          <line x1="490" y1="59" x2="520" y2="59" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrowP)"/>
+
+          <rect x="520" y="25" width="145" height="68" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="592" y="53" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">4. Service Layer</text>
+          <text x="592" y="73" text-anchor="middle" fill="#64748b" font-size="10">70% Rule &amp; FSM</text>
+          <line x1="665" y1="59" x2="695" y2="59" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrowP)"/>
+
+          <rect x="695" y="25" width="115" height="68" rx="10" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="752" y="53" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">5. Repository</text>
+          <text x="752" y="73" text-anchor="middle" fill="#64748b" font-size="10">SQLite Queries</text>
+
+          <rect x="175" y="118" width="635" height="46" rx="8" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <text x="492" y="139" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Payroll Approval State Machine: pending &rarr; approved &rarr; paid (or rejected)</text>
+          <text x="492" y="155" text-anchor="middle" fill="#64748b" font-size="10">Direct pending &rarr; paid transitions and recalculation of approved records are rejected</text>
         </svg>
       </div>
     </section>
 
-    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
-      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">7. Database Design</h2>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        Initialized automatically in <code class="font-mono text-xs">internal/database/database.go</code> across four relational SQLite tables:
-      </p>
-      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono">
-        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">users (id, username, password_hash, role, active)</div>
-        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">students (id, student_no, full_name, daily_rate, active)</div>
-        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">attendance (UNIQUE(student_id, attendance_date), status)</div>
-        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-900">payroll (UNIQUE(student_id, period_start, period_end), eligible, gross_amount, payment_status)</div>
+    <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">7. Database Entity-Relationship Design (4 Tables)</h2>
+      <div class="overflow-x-auto bg-slate-100 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+        <svg viewBox="0 0 820 190" class="w-full max-w-4xl mx-auto h-auto text-slate-800 dark:text-slate-100" role="img" aria-label="Payrool SQLite ERD">
+          <rect x="15" y="20" width="180" height="145" rx="8" fill="none" stroke="#0d9488" stroke-width="2"/>
+          <text x="105" y="45" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">users</text>
+          <text x="105" y="68" text-anchor="middle" fill="#64748b" font-size="10">PK id</text>
+          <text x="105" y="85" text-anchor="middle" fill="#64748b" font-size="10">UNIQUE username</text>
+          <text x="105" y="102" text-anchor="middle" fill="#64748b" font-size="10">password_hash (bcrypt)</text>
+          <text x="105" y="119" text-anchor="middle" fill="#64748b" font-size="10">role (admin/manager/</text>
+          <text x="105" y="133" text-anchor="middle" fill="#64748b" font-size="10">attendance_officer/staff)</text>
+
+          <rect x="235" y="20" width="175" height="145" rx="8" fill="none" stroke="#14b8a6" stroke-width="2.2"/>
+          <text x="322" y="45" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">students</text>
+          <text x="322" y="68" text-anchor="middle" fill="#64748b" font-size="10">PK id</text>
+          <text x="322" y="85" text-anchor="middle" fill="#64748b" font-size="10">UNIQUE student_no</text>
+          <text x="322" y="102" text-anchor="middle" fill="#64748b" font-size="10">full_name, program</text>
+          <text x="322" y="119" text-anchor="middle" fill="#64748b" font-size="10">daily_rate (REAL)</text>
+          <text x="322" y="136" text-anchor="middle" fill="#64748b" font-size="10">active (INTEGER)</text>
+
+          <rect x="455" y="15" width="350" height="70" rx="8" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="630" y="38" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">attendance (1:N from students)</text>
+          <text x="630" y="56" text-anchor="middle" fill="#64748b" font-size="10">PK id &bull; FK student_id &rarr; students(id)</text>
+          <text x="630" y="72" text-anchor="middle" fill="#64748b" font-size="10">UNIQUE(student_id, attendance_date) &bull; status</text>
+
+          <rect x="455" y="102" width="350" height="75" rx="8" fill="none" stroke="#14b8a6" stroke-width="2"/>
+          <text x="630" y="124" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">payroll (1:N from students)</text>
+          <text x="630" y="142" text-anchor="middle" fill="#64748b" font-size="10">PK id &bull; FK student_id &rarr; students(id)</text>
+          <text x="630" y="158" text-anchor="middle" fill="#64748b" font-size="10">UNIQUE(student_id, period_start, period_end)</text>
+          <text x="630" y="172" text-anchor="middle" fill="#64748b" font-size="10">attendance_percentage, eligible, gross_amount, payment_status</text>
+
+          <line x1="410" y1="65" x2="455" y2="50" stroke="#14b8a6" stroke-width="2"/>
+          <line x1="410" y1="120" x2="455" y2="140" stroke="#14b8a6" stroke-width="2"/>
+        </svg>
       </div>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">8. Technical Challenges &amp; Solutions</h2>
       <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        <li><strong>Preventing duplicate attendance &amp; duplicate payroll runs:</strong> Added database-level <code class="font-mono text-xs">UNIQUE</code> constraints on <code class="font-mono text-xs">(student_id, attendance_date)</code> and <code class="font-mono text-xs">(student_id, period_start, period_end)</code> paired with service-layer validation.</li>
-        <li><strong>Role isolation with standard <code class="font-mono text-xs">net/http</code>:</strong> Implemented composable <code class="font-mono text-xs">user.RequireRole(...)</code> middleware wrapping <code class="font-mono text-xs">http.HandlerFunc</code> endpoints cleanly in <code class="font-mono text-xs">main.go</code>.</li>
+        <li><strong>Preventing invalid payroll status jumps &amp; stale calculations:</strong> Added explicit state-transition validation in <code class="font-mono text-xs">UpdateStatus</code> (<code class="font-mono text-xs">pending &rarr; approved &rarr; paid</code>) and <code class="font-mono text-xs">RecalculatePayroll</code> for updating pending periods after attendance corrections.</li>
+        <li><strong>Catching silent test-data bugs with CI:</strong> Introducing GitHub Actions CI immediately surfaced a boundary test bug in <code class="font-mono text-xs">TestPayrollBelowThresholdStudent</code> (19/20 days was 95%, not below 70%), which was fixed and expanded with boundary and HTTP lifecycle integration tests.</li>
       </ul>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
-      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">9. Testing</h2>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        Automated test files cover <code class="font-mono text-xs">internal/student</code> (service, repository, handler), <code class="font-mono text-xs">internal/attendance</code>, and <code class="font-mono text-xs">internal/payroll</code>. (Tests were not executed locally in this environment because Go is not installed in this container.)
+      <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">9. Testing &amp; CI Verification</h2>
+      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">go vet ./...
+go test ./... -v</pre>
+      <p class="text-sm text-teal-700 dark:text-teal-300 font-medium">
+        Verified in GitHub Actions CI (<a href="https://github.com/Aocheg/pay-roll/actions/runs/47004292626" target="_blank" rel="noopener noreferrer" class="underline">Run #47004292626</a>): <strong>29 Go unit and HTTP integration tests passed</strong> across <code class="font-mono text-xs">internal/attendance</code> (2), <code class="font-mono text-xs">internal/payroll</code> (6), and <code class="font-mono text-xs">internal/student</code> (21), alongside <code class="font-mono text-xs">go vet</code> and server binary compilation.
       </p>
-      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">go test ./... -v</pre>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">10. What I Learned</h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        Structuring a Go API with explicit dependency injection (<code class="font-mono text-xs">NewRepository &rarr; NewService &rarr; NewHandler</code>) makes each layer independently testable using <code class="font-mono text-xs">httptest</code> and in-memory or temporary SQLite databases.
+        Structuring a Go API with explicit dependency injection (<code class="font-mono text-xs">NewRepository &rarr; NewService &rarr; NewHandler</code>), automating <code class="font-mono text-xs">go test</code> in CI, embedding OpenAPI specs, and packaging multi-stage Docker images makes backend systems verifiable and ready for cloud deployment.
       </p>
     </section>
 
     <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">11. Future Improvements</h2>
       <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-        <li>Externalize database path and configuration cleanly via environment variables for PostgreSQL support.</li>
+        <li>Deploy the Docker image to Render using <code class="font-mono text-xs">render.yaml</code> with managed PostgreSQL storage.</li>
         <li>Add pagination and CSV/PDF export for monthly payroll summaries.</li>
       </ul>
     </section>
