@@ -6,6 +6,7 @@
     "description": "FastAPI backend for inpatient admissions, bed management, NEWS2 vital signs early warning alerts, medication administration, diagnostic investigations, shift handover summaries, HL7 FHIR R4 export, and SHA-256 chained audit verification."
   },
   "servers": [
+    { "url": "https://carelink-7c5b.onrender.com", "description": "Live Render Deployment" },
     { "url": "http://localhost:8000", "description": "Local Uvicorn / Docker Compose server" }
   ],
   "components": {
